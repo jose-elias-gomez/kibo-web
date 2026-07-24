@@ -20,7 +20,9 @@ footer {
   z-index: 3;
   color: #eee;
       transition: height 0.7s cubic-bezier(.22,.8,.25,1);
-
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
 }
 
 footer.open {
@@ -28,22 +30,72 @@ footer.open {
 }
 
 footer ul {
-  height: 100%;
+  width: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 4rem;
+  margin-bottom: 0.5rem;
 }
 
 footer li {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  padding: 0 2rem;
 }
 
 footer .app-name {
+  width: 100%;
   text-transform: uppercase;
   letter-spacing: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.system-options-list{
+
+    display:flex;
+    overflow:hidden;
+
+    width:100%;
+
+    margin-bottom:3rem;
+
+    justify-content:center;
+    align-items:center;
+}
+
+.system-item{
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    opacity:.35;
+
+    transition:
+        transform .35s cubic-bezier(.22,1,.36,1),
+        opacity .35s ease;
+}
+
+.system-item span:first-child{
+    font-size: 4rem;
+    transition: font-size .35s ease;
+
+}
+
+
+/* ICONO SELECCIONADO */
+
+.system-item.active{
+    opacity:1;
+    transform: scale(1.1)
+}
+
+
+.system-item.active span:first-child{
+    font-size: 4rem;
 }
 
 ul {
@@ -213,10 +265,6 @@ footer.open + .open-menu .material-symbols-outlined{
     color: white;
 }
 
-/* ===========================
-   OPEN MENU
-=========================== */
-
 .open-menu {
     width: 100%;
     display: flex;
@@ -227,48 +275,98 @@ footer.open + .open-menu .material-symbols-outlined{
     transform: translateX(-50%);
     z-index: 10000;
 
-    animation: arrowFloat 2.8s ease-in-out infinite;
     transition: transform .7s cubic-bezier(.22,.8,.25,1);
 }
 
-.open-menu span {
-    font-size: 2rem;
-    color: #111;
+/* La animación de flotar va acá */
+.open-menu-arrow{
+    animation: arrowFloat 2.8s ease-in-out infinite;
+}
 
-    animation: arrowBlink 2.8s ease-in-out infinite;
-    transition: transform .7s cubic-bezier(.22,.8,.25,1),
-                color .4s ease;
+.open-menu span{
+    font-size:2rem;
+    color:#111;
+
+    animation:arrowBlink 2.8s ease-in-out infinite;
+    transition:
+        transform .7s cubic-bezier(.22,.8,.25,1),
+        color .4s ease;
 }
 
 /* Estado abierto */
-.open-menu.open {
-    animation: none;
-    transform: translateX(-50%) translateY(-140px);
+.open-menu.open{
+    transform:translateX(-50%) translateY(-140px);
 }
 
-.open-menu.open span {
-    transform: rotate(180deg);
-    color: #eee; /* Cambialo por el color que quieras */
+.open-menu.open .open-menu-arrow{
+    animation:none;
 }
 
-/* Movimiento suave */
-@keyframes arrowFloat {
-    0%,100% {
-        transform: translateX(-50%) translateY(0);
+.open-menu.open span{
+    transform:rotate(180deg);
+    color:#eee;
+}
+
+@keyframes arrowFloat{
+    0%,100%{
+        transform:translateY(0);
     }
 
-    50% {
-        transform: translateX(-50%) translateY(-8px);
+    50%{
+        transform:translateY(-8px);
     }
 }
 
-/* Titilar suave */
-@keyframes arrowBlink {
-    0%,100% {
-        opacity: 1;
+@keyframes arrowBlink{
+    0%,100%{
+        opacity:1;
     }
 
-    50% {
-        opacity: .45;
+    50%{
+        opacity:.45;
     }
 }
+
+:root{
+  --tri:#3ee6a8;
+  --cir:#ff5d7a;
+  --cross:#4c9bff;
+  --squ:#ff6fd8;
+  --dpad:#cfe0ff;
+}
+
+.pad-svg{ width:300px; height:auto; display:block; }
+
+[id^="btn-"], [id^="dpad-"]{ transform-box:fill-box; transform-origin:center; }
+
+.face-btn, .dpad-arm{ transition: transform .15s ease-out; }
+.face-btn .cap, .dpad-arm rect{ transition: fill .15s ease-out, stroke .15s ease-out; }
+.face-btn .icon{ transition: stroke .15s ease-out; }
+.dpad-arm polygon{ transition: fill .15s ease-out; }
+
+/* fondo oscuro parejo para todos, cruceta igual que los botones de accion */
+.face-btn .cap{ fill:#1c2130; stroke:#2c3346; stroke-width:1; }
+.dpad-arm rect{ fill:#1c2130; stroke:#2c3346; stroke-width:1; }
+.dpad-arm polygon{ fill:var(--dpad); opacity:.6; }
+
+.face-btn.pressed, .dpad-arm.pressed{ transform:scale(1.14); }
+.face-btn.pulse, .dpad-arm.pulse{ animation:quickPulse .2s ease-out; }
+@keyframes quickPulse{
+  0%{ transform:scale(1); }
+  50%{ transform:scale(1.24); }
+  100%{ transform:scale(1.14); }
+}
+
+.face-btn.tri .icon{ stroke:var(--tri); fill:none; }
+.face-btn.cir .icon{ stroke:var(--cir); fill:none; }
+.face-btn.cross .icon{ stroke:var(--cross); fill:none; }
+.face-btn.squ .icon{ stroke:var(--squ); fill:none; }
+
+/* al presionar: solo un borde de color, sin glow exagerado */
+.face-btn.tri.pressed .cap{ fill:#16261f; stroke:var(--tri); stroke-width:2; }
+.face-btn.cir.pressed .cap{ fill:#2a1a1f; stroke:var(--cir); stroke-width:2; }
+.face-btn.cross.pressed .cap{ fill:#182432; stroke:var(--cross); stroke-width:2; }
+.face-btn.squ.pressed .cap{ fill:#2a1a26; stroke:var(--squ); stroke-width:2; }
+
+.dpad-arm.pressed rect{ stroke:var(--dpad); stroke-width:2; }
+.dpad-arm.pressed polygon{ opacity:1; }
