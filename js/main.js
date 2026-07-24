@@ -158,3 +158,23 @@ document.addEventListener("keydown", e => {
     if (e.key === "ArrowRight") next();
     if (e.key === "ArrowLeft") previous();
 });
+
+
+const footer = document.querySelector("footer");
+const openMenu = document.querySelector(".open-menu");
+
+document.addEventListener("keydown", (e) => {
+
+    if (e.key === "ArrowUp") {
+        footer.classList.add("open");
+        openMenu.classList.add("open");
+    }
+
+    if (e.key === "ArrowDown") {
+        footer.classList.remove("open");
+        openMenu.classList.remove("open");
+    }
+
+});
+
+
