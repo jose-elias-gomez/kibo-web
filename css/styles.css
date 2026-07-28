@@ -10,7 +10,7 @@ body {
 }
 
 footer {
-  height: 8dvh;
+  height: 7%;
   background-color: #111;
   border-radius: 2rem 2rem 0 0;
   position: absolute;
@@ -26,7 +26,7 @@ footer {
 }
 
 footer.open {
-    height: 40dvh;
+    height: 30%;
 }
 
 footer ul {
@@ -57,8 +57,7 @@ footer .app-name {
 
     width:100%;
 
-    margin-bottom:3rem;
-
+    margin-bottom: 2rem;
     justify-content:center;
     align-items:center;
 }
@@ -86,8 +85,7 @@ footer .app-name {
 }
 
 
-/* ICONO SELECCIONADO */
-
+/* ICONO SELECCIONADO */  
 .system-item.active{
     opacity:1;
     transform: scale(1.1)
@@ -105,7 +103,7 @@ ul {
 }
 
 header {
-  height: 40dvh;
+  height: 36dvh;
   width: 100%;
   z-index: -1;
   position: absolute;
@@ -127,11 +125,13 @@ header::after {
 main {
   display: grid;
   grid-template-columns: 1fr 2.5fr;
-  grid-gap: 2rem;
-  grid-auto-rows: minmax(100px, auto);
-  height: 85%;
+  grid-auto-rows: 55% 45%;
+  height: 88%;
   margin-top: 0;
-  padding: 1rem 0 0 3rem;
+}
+
+.app-selected {
+  padding: 1.5rem 1rem 0 2rem;
 }
 
 .app-selected {
@@ -169,24 +169,20 @@ main {
   background-size: cover;
   background-position: center;
   opacity: 0;
-  transform: scale(1.08);
   transition: opacity .8s ease, transform 1.1s cubic-bezier(.22,1,.36,1);
   z-index: 1;
 }
 
 .bg-layer.visible {
   opacity: 1;
-  transform: scale(1);
 }
 
 .bg-layer.leaving {
   opacity: 0;
-  transform: scale(1.08);
 }
 
 .app-list {
   grid-column: 2;
-  grid-row: 1 / 2;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -197,10 +193,6 @@ main {
   display: flex;
   justify-content: space-between;
   grid-column: 2;
-  grid-row: 2 / 3;
-  margin-right: 3rem;
-  margin-bottom: 2rem;
-  gap: 2rem;
 }
 
 .details-preview, .tutorial-controls, .details-left {
@@ -211,6 +203,21 @@ main {
   align-items: center;
 }
 
+.tutorial-controls {
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.details-button{
+  width: 100%;
+  display: flex;
+  justify-content: start !important;
+}
+
+.pad {
+  height: 100%;
+}
+
 .details-left {
   flex-direction: column;
   align-items: flex-start;
@@ -219,41 +226,59 @@ main {
 .preview-image {
   height: 100%;
   width: 100%;
-  background-image: url("../assets/preview.jpg");
+  background-image: url("../assets/motion-preview.jpg");
   background-size: cover;
   background-position: center;
   border-radius: 0.5rem;
 }
 
-.control-square {
+.details-button {
   display: flex;
   justify-content: center;
-  align-items: start;
-  gap: 1rem;
-  margin-bottom: .5rem;
+  align-items: center;
 }
 
 
 .carousel-list {
   display: flex;
   flex-direction: row;
-  height: 90%;
-  overflow: hidden;
+
+  width: 100%;
+  height: 85%;
   position: relative;
 }
 
-
 .carousel-item {
   flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+
+  box-sizing: border-box;
+
   background-size: cover;
-  background-position: center;
+  background-position: 0 -0.5rem;
+
   filter: brightness(.78) saturate(.9);
-  transition: filter .4s ease, transform .4s ease;
+
+  transition:
+    filter .4s ease,
+    opacity .4s ease;
 }
 
+/* ITEM SELECCIONADO */
+.carousel-item.active {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+
+  transform: none;
+}
+
+/* Efecto visual */
 .carousel-item:hover {
   filter: brightness(1) saturate(1.05);
-  transform: scale(1.03);
 }
 
 footer.open + .open-menu{
@@ -271,7 +296,7 @@ footer.open + .open-menu .material-symbols-outlined{
     justify-content: center;
     position: fixed;
     left: 50%;
-    bottom: 8dvh;
+    bottom: 5%;
     transform: translateX(-50%);
     z-index: 10000;
 
@@ -295,7 +320,7 @@ footer.open + .open-menu .material-symbols-outlined{
 
 /* Estado abierto */
 .open-menu.open{
-    transform:translateX(-50%) translateY(-140px);
+    transform:translateX(-50%) translateY(-110px);
 }
 
 .open-menu.open .open-menu-arrow{
@@ -335,7 +360,14 @@ footer.open + .open-menu .material-symbols-outlined{
   --dpad:#cfe0ff;
 }
 
-.pad-svg{ width:300px; height:auto; display:block; }
+.pad {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pad-svg{ width:80%; height:auto; display:block; }
 
 [id^="btn-"], [id^="dpad-"]{ transform-box:fill-box; transform-origin:center; }
 
@@ -349,8 +381,9 @@ footer.open + .open-menu .material-symbols-outlined{
 .dpad-arm rect{ fill:#1c2130; stroke:#2c3346; stroke-width:1; }
 .dpad-arm polygon{ fill:var(--dpad); opacity:.6; }
 
-.face-btn.pressed, .dpad-arm.pressed{ transform:scale(1.14); }
-.face-btn.pulse, .dpad-arm.pulse{ animation:quickPulse .2s ease-out; }
+.face-btn.pressed { transform:scale(1.14); }
+.face-btn.pulse { animation:quickPulse .2s ease-out; }
+
 @keyframes quickPulse{
   0%{ transform:scale(1); }
   50%{ transform:scale(1.24); }
@@ -362,6 +395,11 @@ footer.open + .open-menu .material-symbols-outlined{
 .face-btn.cross .icon{ stroke:var(--cross); fill:none; }
 .face-btn.squ .icon{ stroke:var(--squ); fill:none; }
 
+.face-btn.tri .cap{ stroke:var(--tri); stroke-width:1.5; }
+.face-btn.cir .cap{ stroke:var(--cir); stroke-width:1.5; }
+.face-btn.cross .cap{ stroke:var(--cross); stroke-width:1.5; }
+.face-btn.squ .cap{ stroke:var(--squ); stroke-width:1.5; }
+
 /* al presionar: solo un borde de color, sin glow exagerado */
 .face-btn.tri.pressed .cap{ fill:#16261f; stroke:var(--tri); stroke-width:2; }
 .face-btn.cir.pressed .cap{ fill:#2a1a1f; stroke:var(--cir); stroke-width:2; }
@@ -370,3 +408,143 @@ footer.open + .open-menu .material-symbols-outlined{
 
 .dpad-arm.pressed rect{ stroke:var(--dpad); stroke-width:2; }
 .dpad-arm.pressed polygon{ opacity:1; }
+
+.dpad-base {
+  fill: #1c2130;
+}
+
+.dpad-dot {
+  fill: #333;
+  box-shadow: 0 0 1rem 0 #1119;
+}
+
+.pad-shell{
+  fill:#12141f ;
+}
+
+.controls-popup-backdrop{
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: rgba(8,9,15,0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+.controls-popup-backdrop.open{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.controls-popup{
+  width: min(640px, 88vw);
+  background: #12141f;
+  border: 1px solid #2c3346;
+  border-radius: 1.5rem;
+  padding: 2rem 2.25rem;
+  color: #eee;
+  transform: scale(0.94);
+  transition: transform .25s cubic-bezier(.22,1,.36,1);
+}
+
+.controls-popup-backdrop.open .controls-popup{
+  transform: scale(1);
+}
+
+.controls-popup-eyebrow{
+  text-transform: uppercase;
+  letter-spacing: 0.3rem;
+  font-size: 0.75rem;
+  color: #7d8bb0;
+}
+
+.controls-popup-title{
+  margin: 0.35rem 0 1.25rem;
+  font-size: 2rem;
+  font-family: "Geist";
+}
+
+.controls-popup-body{
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.controls-popup-body .pad{
+  flex: 1.1;
+}
+
+.controls-popup-list{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.controls-popup-list li{
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+}
+
+.controls-popup-list .dot{
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.controls-popup-list .dot.tri{ background: var(--tri); }
+.controls-popup-list .dot.cir{ background: var(--cir); }
+.controls-popup-list .dot.cross{ background: var(--cross); }
+.controls-popup-list .dot.squ{ background: var(--squ); }
+.controls-popup-list .dot.dpad{ background: var(--dpad); }
+
+.controls-popup-footer{
+  margin-top: 1.75rem;
+  text-align: center;
+}
+
+.controls-popup-hint{
+  font-size: 0.8rem;
+  letter-spacing: 0.1rem;
+  color: #7d8bb0;
+  text-transform: uppercase;
+}
+
+.details-preview{
+  position: relative;
+  transition: opacity .35s ease, visibility .35s ease;
+  opacity: 1;
+}
+
+.details-preview.hidden{
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preview-image{
+  height: 100%;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0.5rem;
+}
+
+@keyframes dpadShake{
+  0%, 100%{ transform: scale(1.14) translate(0, 0); }
+  20%{ transform: scale(1.14) translate(-10px, 0); }
+  40%{ transform: scale(1.14) translate(10px, -8px); }
+  60%{ transform: scale(1.14) translate(-8px, 8px); }
+  80%{ transform: scale(1.14) translate(8px, 0); }
+}
+
+.dpad-arm.pressed{
+  animation: dpadShake .15s linear infinite !important;
+}
