@@ -41,7 +41,7 @@
         </div>
 
         <div class="selected-info">
-          <h2 class="selected-title">Camera</h2>
+          <h2 class="selected-title">Camara</h2>
           <p class="selected-description">
             Captura imágenes y videos con la cámara del dispositivo.
           </p>
@@ -51,42 +51,62 @@
       <!-- Carrusel -->
       <section class="app-list">
         <ul class="carousel-list">
+          <!-- CAMERA -->
           <li
             class="carousel-item active"
-            data-title="Camera"
+            data-title="Cámara"
+            data-page="pages/camera.html"
             data-image="assets/camera.png"
+            data-preview="assets/camera-preview.png"
             data-description="Captura imágenes y videos con la cámara del dispositivo."
+            data-controls='[{"btn":"cross","label":"Tomar foto"},{"btn":"circle","label":"Cambiar cámara"},{"btn":"square","label":"Alternar flash"},{"btn":"triangle","label":"Grabar video"}]'
             style="background-image: url(&quot;assets/camera.png&quot;)"
           ></li>
 
+          <!-- CONTROL -->
           <li
             class="carousel-item"
-            data-title="Motion"
+            data-title="Control"
+            data-page="pages/control.html"
             data-image="assets/motion.png"
+            data-preview="assets/control-preview.jpg"
             data-description="Controla el acelerómetro y los sensores de movimiento."
+            data-controls='[{"btn":"cross","label":"Tomar foto"},{"btn":"circle","label":"Cambiar cámara"},{"btn":"square","label":"Alternar flash"},{"btn":"triangle","label":"Grabar video"}]'
             style="background-image: url(&quot;assets/motion.png&quot;)"
           ></li>
 
+          <!-- JUEGOS -->
           <li
             class="carousel-item"
-            data-title="Games"
+            data-title="Juegos"
+            data-page="pages/games.html"
             data-image="assets/games.png"
+            data-preview="assets/games-preview.png"
             data-description="Colección de juegos disponibles para Kibo."
+            data-controls='[{"btn":"cross","label":"Tomar foto"},{"btn":"circle","label":"Cambiar cámara"},{"btn":"square","label":"Alternar flash"},{"btn":"triangle","label":"Grabar video"}]'
             style="background-image: url(&quot;assets/games.png&quot;)"
           ></li>
 
+          <!-- TRADUCTOR -->
           <li
             class="carousel-item"
-            data-title="Translator"
+            data-title="Traductor"
+            data-page="pages/translator.html"
             data-image="assets/translator.png"
-            data-description="Traduce texto en diferentes idiomas."
+            data-preview="assets/translator-preview.png"
+            data-description="Traduce desde lenguaje de señas a texto y voz por medio de AI."
+            data-controls='[{"btn":"cross","label":"Tomar foto"},{"btn":"circle","label":"Cambiar cámara"},{"btn":"square","label":"Alternar flash"},{"btn":"triangle","label":"Grabar video"}]'
             style="background-image: url(&quot;assets/translator.png&quot;)"
           ></li>
 
+          <!-- ASISTENTE -->
           <li
             class="carousel-item"
-            data-title="Chat"
+            data-title="Asistente"
+            data-page="pages/assistant.html"
             data-image="assets/chat.png"
+            data-preview="assets/assistant-preview.png"
+            data-controls='[{"btn":"cross","label":"Tomar foto"},{"btn":"circle","label":"Cambiar cámara"},{"btn":"square","label":"Alternar flash"},{"btn":"triangle","label":"Grabar video"}]'
             data-description="Envía mensajes y conversa con otros usuarios."
             style="background-image: url(&quot;assets/chat.png&quot;)"
           ></li>
@@ -96,99 +116,220 @@
       <!-- Información -->
       <section class="app-details">
         <div class="details-left">
+          <div class="details-button">
+            <svg width="40" height="40" viewBox="0 0 100 100">
+              <g class="face-btn squ">
+                <circle
+                  class="cap"
+                  cx="50"
+                  cy="50"
+                  r="26"
+                  fill="#171b2b"
+                  stroke="rgba(255,255,255,.06)"
+                />
+              </g>
+            </svg>
+            <span>Presione para ver mas detalles</span>
+          </div>
 
-            <div class="control-square">
-              <span></span>
-              <span>Presione para mas detalles</span>
-            </div>
+          <div class="control-divider"></div>
 
-            <div class="control-divider"></div>
-    
-            <div class="details-preview">
-              <div class="preview-image"></div>
-            </div>
+          <div class="details-preview">
+            <div class="preview-image bg-layer layer-a"></div>
+            <div class="preview-image bg-layer layer-b"></div>
+          </div>
         </div>
 
         <div class="tutorial-controls">
-            <div class="pad">
-  <svg viewBox="0 0 520 320" class="pad-svg">
-    <!-- D-PAD (sin carcasa de fondo) -->
-    <rect x="133" y="178" width="34" height="34" rx="6" fill="#0f1220"/>
+          <div class="details-button">
+            <svg width="40" height="40" viewBox="0 0 100 100">
+              <g class="face-btn tri">
+                <circle
+                  class="cap"
+                  cx="50"
+                  cy="50"
+                  r="26"
+                  fill="#171b2b"
+                  stroke="rgba(255,255,255,.06)"
+                />
+              </g>
+            </svg>
+            <span>Presione para ver los controles</span>
+          </div>
+          <div class="pad">
+            <svg viewBox="0 0 600 320" class="pad-svg">
+              <rect
+                x="20"
+                y="70"
+                width="530"
+                height="220"
+                rx="110"
+                fill="#eee"
+                stroke="#2c3346"
+                stroke-width="1"
+              />
+              <!-- D-PAD (sin carcasa de fondo) -->
+              <rect
+                x="133"
+                y="178"
+                width="34"
+                height="34"
+                rx="6"
+                fill="#0f1220"
+              />
 
-    <g id="dpad-up" class="dpad-arm">
-      <rect x="133" y="125" width="34" height="53" rx="8"/>
-      <polygon points="150,132 141,146 159,146"/>
-    </g>
-    <g id="dpad-down" class="dpad-arm">
-      <rect x="133" y="212" width="34" height="53" rx="8"/>
-      <polygon points="150,258 141,244 159,244"/>
-    </g>
-    <g id="dpad-left" class="dpad-arm">
-      <rect x="80" y="178" width="53" height="34" rx="8"/>
-      <polygon points="88,195 102,186 102,204"/>
-    </g>
-    <g id="dpad-right" class="dpad-arm">
-      <rect x="167" y="178" width="53" height="34" rx="8"/>
-      <polygon points="212,195 198,186 198,204"/>
-    </g>
+              <!-- D-PAD elegante estilo cruz sólida -->
+              <g class="dpad-group">
+                <!-- Cruz base (una sola pieza, sin separaciones) -->
+                <path
+                  class="dpad-base"
+                  d="
+    M 138,120
+    L 162,120
+    Q 168,120 168,126
+    L 168,168
+    L 210,168
+    Q 216,168 216,174
+    L 216,198
+    Q 216,204 210,204
+    L 168,204
+    L 168,246
+    Q 168,252 162,252
+    L 138,252
+    Q 132,252 132,246
+    L 132,204
+    L 90,204
+    Q 84,204 84,198
+    L 84,174
+    Q 84,168 90,168
+    L 132,168
+    L 132,126
+    Q 132,120 138,120 Z"
+                />
 
-    <!-- BOTONES DE ACCION (sin carcasa de fondo) -->
-    <g id="btn-triangle" class="face-btn tri">
-      <circle class="cap" cx="385" cy="125" r="26" fill="#171b2b" stroke="rgba(255,255,255,.06)"/>
-      <polygon class="icon" points="385,116 394,133 376,133" fill="none" stroke-width="3"/>
-    </g>
-    <g id="btn-circle" class="face-btn cir">
-      <circle class="cap" cx="435" cy="175" r="26" fill="#171b2b" stroke="rgba(255,255,255,.06)"/>
-      <circle class="icon" cx="435" cy="175" r="10" fill="none" stroke-width="3"/>
-    </g>
-    <g id="btn-cross" class="face-btn cross">
-      <circle class="cap" cx="385" cy="225" r="26" fill="#171b2b" stroke="rgba(255,255,255,.06)"/>
-      <path class="icon" d="M377,217 L393,233 M393,217 L377,233" fill="none" stroke-width="3" stroke-linecap="round"/>
-    </g>
-    <g id="btn-square" class="face-btn squ">
-      <circle class="cap" cx="335" cy="175" r="26" fill="#171b2b" stroke="rgba(255,255,255,.06)"/>
-      <rect class="icon" x="326" y="166" width="18" height="18" fill="none" stroke-width="3"/>
-    </g>
-  </svg>
-</div> 
+                <!-- Punto central sutil -->
+                <circle class="dpad-dot" cx="150" cy="186" r="3" />
+
+                <!-- Zonas invisibles para el estado "pressed" de cada dirección (mismos ids) -->
+                <rect
+                  id="dpad-up"
+                  class="dpad-arm"
+                  x="132"
+                  y="120"
+                  width="36"
+                  height="66"
+                  rx="8"
+                  fill="transparent"
+                />
+                <rect
+                  id="dpad-down"
+                  class="dpad-arm"
+                  x="132"
+                  y="186"
+                  width="36"
+                  height="66"
+                  rx="8"
+                  fill="transparent"
+                />
+                <rect
+                  id="dpad-left"
+                  class="dpad-arm"
+                  x="84"
+                  y="168"
+                  width="66"
+                  height="36"
+                  rx="8"
+                  fill="transparent"
+                />
+                <rect
+                  id="dpad-right"
+                  class="dpad-arm"
+                  x="150"
+                  y="168"
+                  width="66"
+                  height="36"
+                  rx="8"
+                  fill="transparent"
+                />
+              </g>
+
+              <!-- BOTONES DE ACCION (sin carcasa de fondo) -->
+              <g id="btn-triangle" class="face-btn tri">
+                <circle
+                  class="cap"
+                  cx="385"
+                  cy="125"
+                  r="26"
+                  fill="#171b2b"
+                  stroke="rgba(255,255,255,.06)"
+                />
+              </g>
+              <g id="btn-circle" class="face-btn cir">
+                <circle
+                  class="cap"
+                  cx="435"
+                  cy="175"
+                  r="26"
+                  fill="#171b2b"
+                  stroke="rgba(255,255,255,.06)"
+                />
+              </g>
+              <g id="btn-cross" class="face-btn cross">
+                <circle
+                  class="cap"
+                  cx="385"
+                  cy="225"
+                  r="26"
+                  fill="#171b2b"
+                  stroke="rgba(255,255,255,.06)"
+                />
+              </g>
+              <g id="btn-square" class="face-btn squ">
+                <circle
+                  class="cap"
+                  cx="335"
+                  cy="175"
+                  r="26"
+                  fill="#171b2b"
+                  stroke="rgba(255,255,255,.06)"
+                />
+              </g>
+            </svg>
+          </div>
         </div>
       </section>
     </main>
     <div class="open-menu">
       <div class="open-menu-arrow">
-          <span class="material-symbols-outlined">
-            keyboard_control_key
-            </span>
+        <span class="material-symbols-outlined"> keyboard_control_key </span>
       </div>
-  </div>
+    </div>
     <footer>
-       <ul class="system-options-list">
-
+      <ul class="system-options-list">
         <li class="system-option system-item">
-            <span class="material-symbols-outlined">settings</span>
+          <span class="material-symbols-outlined">settings</span>
         </li>
 
         <li class="system-option system-item">
-            <span class="material-symbols-outlined">wifi</span>
-        </li>
-
-        <li class="system-option system-item  ">
-            <span class="material-symbols-outlined">volume_up</span>
+          <span class="material-symbols-outlined">wifi</span>
         </li>
 
         <li class="system-option system-item">
-            <span class="material-symbols-outlined">restart_alt</span>
+          <span class="material-symbols-outlined">volume_up</span>
         </li>
 
         <li class="system-option system-item">
-            <span class="material-symbols-outlined">bedtime</span>
+          <span class="material-symbols-outlined">restart_alt</span>
+        </li>
+
+        <li class="system-option system-item">
+          <span class="material-symbols-outlined">bedtime</span>
         </li>
 
         <li class="system-option danger system-item">
-            <span class="material-symbols-outlined">power_settings_new</span>
+          <span class="material-symbols-outlined">power_settings_new</span>
         </li>
-
-    </ul>
+      </ul>
 
       <ul>
         <li>
@@ -202,7 +343,138 @@
         <li><span>15:37</span></li>
       </ul>
     </footer>
+    <div class="controls-popup-backdrop" id="controlsBackdrop">
+      <div class="controls-popup">
+        <div class="controls-popup-header">
+          <span class="controls-popup-eyebrow">Controles</span>
+          <h3 class="controls-popup-title" id="controlsPopupTitle">Cámara</h3>
+        </div>
 
+        <div class="controls-popup-body">
+          <div class="pad">
+            <svg viewBox="0 0 600 320" class="pad-svg">
+              <rect
+                x="20"
+                y="70"
+                width="530"
+                height="220"
+                rx="110"
+                fill="#eee"
+                stroke="#2c3346"
+                stroke-width="1"
+              />
+
+              <rect
+                x="133"
+                y="178"
+                width="34"
+                height="34"
+                rx="6"
+                fill="#0f1220"
+              />
+
+              <g class="dpad-group">
+                <path
+                  class="dpad-base"
+                  d="M 138,120 L 162,120 Q 168,120 168,126 L 168,168 L 210,168 Q 216,168 216,174 L 216,198 Q 216,204 210,204 L 168,204 L 168,246 Q 168,252 162,252 L 138,252 Q 132,252 132,246 L 132,204 L 90,204 Q 84,204 84,198 L 84,174 Q 84,168 90,168 L 132,168 L 132,126 Q 132,120 138,120 Z"
+                />
+                <circle class="dpad-dot" cx="150" cy="186" r="3" />
+
+                <rect
+                  id="popup-dpad-up"
+                  class="dpad-arm"
+                  x="132"
+                  y="120"
+                  width="36"
+                  height="66"
+                  rx="8"
+                  fill="transparent"
+                />
+                <rect
+                  id="popup-dpad-down"
+                  class="dpad-arm"
+                  x="132"
+                  y="186"
+                  width="36"
+                  height="66"
+                  rx="8"
+                  fill="transparent"
+                />
+                <rect
+                  id="popup-dpad-left"
+                  class="dpad-arm"
+                  x="84"
+                  y="168"
+                  width="66"
+                  height="36"
+                  rx="8"
+                  fill="transparent"
+                />
+                <rect
+                  id="popup-dpad-right"
+                  class="dpad-arm"
+                  x="150"
+                  y="168"
+                  width="66"
+                  height="36"
+                  rx="8"
+                  fill="transparent"
+                />
+              </g>
+
+              <g id="popup-btn-triangle" class="face-btn tri">
+                <circle
+                  class="cap"
+                  cx="385"
+                  cy="125"
+                  r="26"
+                  fill="#171b2b"
+                  stroke="rgba(255,255,255,.06)"
+                />
+              </g>
+              <g id="popup-btn-circle" class="face-btn cir">
+                <circle
+                  class="cap"
+                  cx="435"
+                  cy="175"
+                  r="26"
+                  fill="#171b2b"
+                  stroke="rgba(255,255,255,.06)"
+                />
+              </g>
+              <g id="popup-btn-cross" class="face-btn cross">
+                <circle
+                  class="cap"
+                  cx="385"
+                  cy="225"
+                  r="26"
+                  fill="#171b2b"
+                  stroke="rgba(255,255,255,.06)"
+                />
+              </g>
+              <g id="popup-btn-square" class="face-btn squ">
+                <circle
+                  class="cap"
+                  cx="335"
+                  cy="175"
+                  r="26"
+                  fill="#171b2b"
+                  stroke="rgba(255,255,255,.06)"
+                />
+              </g>
+            </svg>
+          </div>
+
+          <ul class="controls-popup-list" id="controlsPopupList">
+            <!-- generado por JS -->
+          </ul>
+        </div>
+
+        <div class="controls-popup-footer">
+          <span class="controls-popup-hint">Numpad 6 para cerrar</span>
+        </div>
+      </div>
+    </div>
     <script src="js/main.js"></script>
   </body>
 </html>
