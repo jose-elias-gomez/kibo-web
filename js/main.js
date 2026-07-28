@@ -39,9 +39,8 @@ const items = Array.from(document.querySelectorAll(".carousel-item"));
 
 const selectedTitle = document.querySelector(".selected-title");
 const selectedDescription = document.querySelector(".selected-description");
+const previewImage = document.querySelector(".preview-image");
 
-
-// Capas de imagen
 const selectedLayers = {
     a: document.querySelector(".selected-img .layer-a"),
     b: document.querySelector(".selected-img .layer-b")
@@ -52,9 +51,15 @@ const headerLayers = {
     b: document.querySelector("header .layer-b")
 };
 
+const previewLayers = {
+    a: document.querySelector(".details-preview .layer-a"),
+    b: document.querySelector(".details-preview .layer-b")
+};
+
 
 let activeSelected = "a";
 let activeHeader = "a";
+let activePreview = "a";
 
 
 const TRANSITION_MS = 500;
@@ -108,6 +113,14 @@ function crossfade(layers, activeKey, imageUrl){
 function updateSelected(item){
 
     const newImage = item.style.backgroundImage;
+    const previewUrl = item.dataset.preview;
+
+activePreview =
+        crossfade(
+            previewLayers,
+            activePreview,
+            `url("${previewUrl}")`
+        );
 
 
     activeSelected =
@@ -396,7 +409,11 @@ selectedDescription.textContent =
 current.dataset.description;
 
 
+// PREVIEW IMAGE
+previewLayers[activePreview].style.backgroundImage =
+    `url("${current.dataset.preview}")`;
 
+previewLayers[activePreview].classList.add("visible");
 
 
 // ==========================
@@ -449,7 +466,33 @@ document.addEventListener("keydown",(e)=>{
 
     }
 
+     
+    // ==========================
+    // ESC — VOLVER A HOME
+    // ==========================
 
+    if (e.key === "Escape") {
+
+        window.location.href = "index.html";
+
+        return;
+    }
+
+
+    // ==========================
+    // ENTER — ABRIR APLICACIÓN
+    // ==========================
+
+    if (e.code === "Numpad2") {
+
+        const page = current.dataset.page;
+
+        if (page) {
+            window.location.href = page;
+        }
+
+        return;
+    }
 
     // FOOTER CERRADO
 
@@ -533,10 +576,10 @@ document.addEventListener("keydown",(e)=>{
     ArrowDown: 'dpad-down',
     ArrowLeft: 'dpad-left',
     ArrowRight: 'dpad-right',
-    Enter: 'btn-cross',
-    Escape: 'btn-circle',
-    KeyJ: 'btn-square',
-    KeyK: 'btn-triangle',
+    Numpad2: 'btn-cross',      // antes: Enter
+    Numpad6: 'btn-circle',     // antes: Escape
+    Numpad4: 'btn-square',     // antes: KeyJ
+    Numpad8: 'btn-triangle',   // antes: KeyK
   };
 
   const PREVENT_DEFAULT = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
@@ -579,5 +622,99 @@ document.addEventListener("keydown",(e)=>{
   // si la ventana pierde el foco, soltamos todo para no dejar botones "pegados"
   window.addEventListener('blur', () => {
     Object.values(KEY_TO_BUTTON).forEach(setReleased);
+  });
+})();
+
+// ============================================================
+// POPUP DE CONTROLES — Numpad8 abre, Numpad6 cierra
+// ============================================================
+(function () {
+  const backdrop = document.getElementById('controlsBackdrop');
+  const popupTitle = document.getElementById('controlsPopupTitle');
+  const popupList = document.getElementById('controlsPopupList');
+
+  let controlsOpen = false;
+
+  const BTN_TO_DOT_CLASS = {
+    triangle: 'tri',
+    circle: 'cir',
+    cross: 'cross',
+    square: 'squ',
+    dpad: 'dpad',
+  };
+
+  const BTN_TO_LABEL = {
+    triangle: 'Triángulo',
+    circle: 'Círculo',
+    cross: 'Equis',
+    square: 'Cuadrado',
+    dpad: 'D-pad',
+  };
+
+  function renderControlsList(controls) {
+    popupList.innerHTML = '';
+    controls.forEach((c) => {
+      const li = document.createElement('li');
+      const dotClass = BTN_TO_DOT_CLASS[c.btn] || 'dpad';
+      const btnName = BTN_TO_LABEL[c.btn] || c.btn;
+      li.innerHTML = `<span class="dot ${dotClass}"></span><span><strong>${btnName}:</strong> ${c.label}</span>`;
+      popupList.appendChild(li);
+    });
+  }
+
+  function openControlsPopup() {
+    if (typeof current === 'undefined' || !current) return;
+
+    popupTitle.textContent = current.dataset.title || 'Controles';
+
+    let controls = [];
+    try {
+      controls = JSON.parse(current.dataset.controls || '[]');
+    } catch (e) {
+      controls = [];
+    }
+    renderControlsList(controls);
+
+    controlsOpen = true;
+    backdrop.classList.add('open');
+  }
+
+  function closeControlsPopup() {
+    controlsOpen = false;
+    backdrop.classList.remove('open');
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Numpad8' && !controlsOpen) {
+      e.preventDefault();
+      openControlsPopup();
+      return;
+    }
+
+    if (e.code === 'Numpad6' && controlsOpen) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closeControlsPopup();
+    }
+  }, true);
+
+  window.isControlsPopupOpen = function () {
+    return controlsOpen;
+  };
+})();
+
+
+// ============================================================
+// TOGGLE PREVIEW — Numpad4 muestra/oculta .details-preview
+// ============================================================
+(function () {
+  const detailsPreview = document.querySelector('.details-preview');
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'Numpad4') return;
+
+    if (window.isControlsPopupOpen && window.isControlsPopupOpen()) return;
+
+    detailsPreview.classList.toggle('hidden');
   });
 })();
